@@ -1,77 +1,57 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
 
 export default function HomeScreen() {
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
+      headerBackgroundColor={{ light: '#D1E8CF', dark: '#064E3B' }} // Financial Green
       headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
+        <View style={styles.headerContent}>
+           <ThemedText type="title" style={styles.headerTitle}>$4,250.00</ThemedText>
+           <ThemedText style={styles.headerSubtitle}>Total Balance</ThemedText>
+        </View>
       }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
+      
+      {/* 1. Quick Summary Cards */}
+      <ThemedView style={styles.summaryContainer}>
+        <ThemedView style={[styles.card, { backgroundColor: '#E1F5FE' }]}>
+          <ThemedText type="defaultSemiBold" style={{ color: '#0288D1' }}>Salary</ThemedText>
+          <ThemedText type="subtitle">$5,000</ThemedText>
+        </ThemedView>
+        
+        <ThemedView style={[styles.card, { backgroundColor: '#FFEBEE' }]}>
+          <ThemedText type="defaultSemiBold" style={{ color: '#D32F2F' }}>Spent</ThemedText>
+          <ThemedText type="subtitle">$750</ThemedText>
+        </ThemedView>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
+      {/* 2. Breakdown Section */}
+      <ThemedView style={styles.sectionContainer}>
+        <ThemedText type="subtitle">Monthly Budget</ThemedText>
+        
+        <ThemedView style={styles.row}>
+          <ThemedText>Rent & Utilities</ThemedText>
+          <ThemedText type="defaultSemiBold">$1,200</ThemedText>
+        </ThemedView>
+
+        <ThemedView style={styles.row}>
+          <ThemedText>Groceries</ThemedText>
+          <ThemedText type="defaultSemiBold">$400</ThemedText>
+        </ThemedView>
+
+        <ThemedView style={styles.row}>
+          <ThemedText>Entertainment</ThemedText>
+          <ThemedText type="defaultSemiBold">$150</ThemedText>
+        </ThemedView>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
+
+      {/* 3. Action Button Suggestion */}
+      <ThemedView style={styles.footerContainer}>
+        <ThemedText style={styles.helpText}>
+          Keep track of every dollar. You have **$2,500** remaining for the month.
         </ThemedText>
       </ThemedView>
     </ParallaxScrollView>
@@ -79,20 +59,55 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  headerContent: {
+    height: 200,
+    justifyContent: 'center',
     alignItems: 'center',
-    gap: 8,
+    paddingTop: 40,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  headerTitle: {
+    fontSize: 36,
+    fontWeight: 'bold',
+    paddingTop: 10,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  headerSubtitle: {
+    opacity: 0.7,
+  },
+  summaryContainer: {
+    flexDirection: 'row',
+    gap: 12,
+    paddingHorizontal: 16,
+    marginTop: -20, // Pull cards up over the header slightly
+    backgroundColor: 'transparent',
+  },
+  card: {
+    flex: 1,
+    padding: 16,
+    borderRadius: 12,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  sectionContainer: {
+    padding: 20,
+    gap: 12,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#ccc',
+  },
+  footerContainer: {
+    padding: 20,
+    alignItems: 'center',
+  },
+  helpText: {
+    textAlign: 'center',
+    opacity: 0.6,
+    fontSize: 14,
   },
 });
